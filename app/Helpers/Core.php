@@ -346,9 +346,11 @@ class Core
      */
     public static function getBalance()
     {
-        if(auth()->check()) {
+        if(auth()->check() && !empty(auth()->user()->wallet)) {
+            // Soma o saldo real com o saldo de bônus
             return self::amountFormatDecimal(auth()->user()->wallet->balance + auth()->user()->wallet->balance_bonus);
         }else{
+            // Retorna zero caso o usuário não esteja logado ou não tenha carteira
             return self::amountFormatDecimal(0.00);
         }
     }

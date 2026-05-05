@@ -1,66 +1,29 @@
-<div class="footer">
-    <div class="row">
-        <div class="col-lg-6 col-sm-12">
-            <div class="footer-info">
-                <div>
-                    @if(!empty(config('setting')) && isset(config('setting')['software_logo_white']) && !is_array(config('setting')['software_logo_white']))
-                        <img src="{{ asset('storage/'.config('setting')['software_logo_white']) }}" alt="" class="footer-logo" width="">
-                    @endif
-                    <img src="{{ asset('/assets/images/+18.png') }}" alt="" width="38">
-                </div>
-                <p class="{{ url('/sobre-nos') }}">
-                    <strong>{{ config('setting')['software_name'] }}</strong> é uma comunidade dedicada a oferecer a melhor experiência aos jogadores.
-                    Estamos confiantes de que a {{ config('setting')['software_name'] }} revolucionará a indústria de cassinos online.
+<div class="container-fluid" style="clear: both; width: 100%; display: block;">
+    <div class="row justify-content-center text-center">
+        <div class="col-12 col-md-10 col-lg-8 mx-auto">
+            <div class="footer-content py-4">
+                @php 
+                    // Busca as configurações globais de forma segura
+                    $customSetting = \Helper::getSetting(); 
+                @endphp
+                
+                @if(!empty($customSetting->software_logo_white))
+                    <img src="{{ asset('storage/' . $customSetting->software_logo_white) }}" class="mb-3" width="100">
+                @else
+                    <img src="{{ asset('assets/images/favicon.png') }}" class="mb-3" width="50">
+                @endif
+                
+                <p class="text-white small opacity-75">
+                    <strong>{{ $customSetting->software_name }}</strong> é uma comunidade dedicada a oferecer a melhor experiência aos jogadores. 
+                    Estamos confiantes de que a {{ $customSetting->software_name }} revolucionará a indústria de cassinos online. 
                     Experimente! Divirta-se jogando e conquiste vitórias!
                 </p>
-            </div>
-        </div>
-        <div class="col-lg-6 col-sm-12">
 
-            <div class="footer-right">
-
-                <div class="footer-social">
-                    <div class="row">
-                        @if(!empty(config('setting')['instagram']))
-                            <div class="col">
-                                <a href="{{ config('setting')['instagram'] }}" target="_blank">
-                                    <img src="{{ asset('/assets/images/social/instagram.png') }}" alt="">
-                                </a>
-                            </div>
-                        @endif
-
-                        @if(!empty(config('setting')['discord']))
-                            <div class="col">
-                                <a href="{{ config('setting')['discord'] }}">
-                                    <img src="{{ asset('/assets/images/social/discord.png') }}" target="_blank" alt="">
-                                </a>
-                            </div>
-                        @endif
-
-                        @if(!empty(config('setting')['telegram']))
-                            <div class="col">
-                                <a href="{{ config('setting')['telegram'] }}">
-                                    <img src="{{ asset('/assets/images/social/telegram.png') }}" target="_blank" alt="">
-                                </a>
-                            </div>
-                        @endif
-
-                        @if(!empty(config('setting')['twitter']))
-                            <div class="col">
-                                <a href="{{ config('setting')['twitter'] }}">
-                                    <img src="{{ asset('/assets/images/social/twitter.png') }}" target="_blank" alt="">
-                                </a>
-                            </div>
-                        @endif
-                    </div>
+                <div class="footer-bottom mt-4 border-top border-secondary pt-3">
+                    <p class="small text-muted mb-0">©2026 Viper TODOS OS DIREITOS RESERVADOS</p>
+                    <p class="small">Desenvolvido ♥ por: <a href="https://www.instagram.com/victormsalatiel" target="_blank" class="text-success" style="text-decoration: none;">Victormsalatiel</a></p>
                 </div>
-                <div>
-                    <p class="mb-0">©{{ date('Y') }} {{ env('APP_NAME') }} TODOS OS DIREITOS RESERVADOS</p>
-                    <p><small>Desenvolvido &#9829; por: <a href="https://www.instagram.com/victormsalatiel" class="text-success">Victormsalatiel</a></small></p>
-                </div>
-
             </div>
         </div>
     </div>
-
 </div>
